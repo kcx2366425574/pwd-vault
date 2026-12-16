@@ -149,8 +149,12 @@ export default {
 .form { background: #fff; border-radius: 24rpx; padding: 36rpx; }
 .label { font-size: 28rpx; color: #606266; margin: 24rpx 0 14rpx; }
 .required { color: #f56c6c; }
-.input, .picker, .textarea { width: 100%; background: #f8f8f9; border-radius: 12rpx; padding: 20rpx; font-size: 28rpx; color: #303133; box-sizing: border-box; }
-.textarea { height: 140rpx; }
+/* App 端 uni-input 宿主默认 height:1.4em + overflow:hidden；若只给 padding 而不给显式高度，
+   内部原生 <input> 会被裁剪到 0 高度，点击落在 uni-input 宿主上而无法聚焦。
+   因此输入框必须显式设置高度，并用 line-height 垂直居中，padding 仅保留水平方向。 */
+.input { width: 100%; height: 88rpx; line-height: 88rpx; padding: 0 20rpx; background: #f8f8f9; border-radius: 12rpx; font-size: 28rpx; color: #303133; box-sizing: border-box; }
+.picker { width: 100%; padding: 20rpx; background: #f8f8f9; border-radius: 12rpx; font-size: 28rpx; color: #303133; box-sizing: border-box; }
+.textarea { width: 100%; height: 160rpx; padding: 16rpx 20rpx; background: #f8f8f9; border-radius: 12rpx; font-size: 28rpx; color: #303133; box-sizing: border-box; }
 .gen-link { color: #3a6ff8; font-size: 26rpx; margin-top: 16rpx; }
 .tags { display: flex; flex-wrap: wrap; }
 .tag { font-size: 24rpx; padding: 10rpx 24rpx; background: #f4f4f5; color: #606266; border-radius: 999rpx; margin: 0 14rpx 14rpx 0; }

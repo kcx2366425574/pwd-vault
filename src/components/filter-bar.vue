@@ -37,7 +37,8 @@ export default {
 
 <style scoped>
 .filter-bar { padding: 20rpx; }
-.search { height: 76rpx; background: #fff; border-radius: 12rpx; padding: 0 24rpx; font-size: 28rpx; }
+/* App 端必须显式高度 + border-box，保证 uni-input 内部 input 不被裁剪 */
+.search { height: 76rpx; line-height: 76rpx; padding: 0 24rpx; background: #fff; border-radius: 12rpx; font-size: 28rpx; box-sizing: border-box; }
 .chips { display: flex; margin-top: 20rpx; white-space: nowrap; }
 .chip { display: inline-block; font-size: 24rpx; padding: 10rpx 24rpx; background: #fff; color: #606266; border-radius: 999rpx; margin-right: 14rpx; }
 .chip.active { background: #3a6ff8; color: #fff; }

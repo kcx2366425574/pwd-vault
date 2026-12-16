@@ -115,7 +115,8 @@ export default {
 .topbar-title { font-size: 40rpx; font-weight: bold; color: #303133; }
 .icon-btn { font-size: 40rpx; color: #606266; }
 .search-row { display: flex; padding: 12rpx 32rpx; }
-.search { flex: 1; height: 76rpx; background: #fff; border-radius: 12rpx; padding: 0 24rpx; font-size: 28rpx; }
+/* App 端必须显式高度 + border-box，保证 uni-input 内部 input 不被裁剪 */
+.search { flex: 1; height: 76rpx; line-height: 76rpx; padding: 0 24rpx; background: #fff; border-radius: 12rpx; font-size: 28rpx; box-sizing: border-box; }
 .add-btn { background: #3a6ff8; color: #fff; font-size: 26rpx; padding: 0 28rpx; margin-left: 16rpx; border-radius: 12rpx; display: flex; align-items: center; }
 .filter-row { padding: 12rpx 32rpx; white-space: nowrap; }
 .chip { display: inline-block; font-size: 24rpx; padding: 10rpx 24rpx; background: #fff; color: #606266; border-radius: 999rpx; margin-right: 14rpx; }

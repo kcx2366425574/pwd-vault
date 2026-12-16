@@ -75,7 +75,8 @@ export default {
 .card { background: #fff; border-radius: 24rpx; padding: 32rpx; margin-bottom: 24rpx; }
 .card-title { font-size: 32rpx; font-weight: bold; color: #303133; margin-bottom: 16rpx; }
 .desc { font-size: 24rpx; color: #909399; line-height: 1.6; margin-bottom: 24rpx; }
-.textarea { width: 100%; height: 180rpx; background: #f8f8f9; border-radius: 12rpx; padding: 20rpx; font-size: 24rpx; box-sizing: border-box; margin-bottom: 20rpx; }
+/* App 端 uni-textarea 内部文本框按 wrapper 高度铺满，padding 过大会压缩可点击区域 */
+.textarea { width: 100%; height: 180rpx; padding: 16rpx 20rpx; background: #f8f8f9; border-radius: 12rpx; font-size: 24rpx; line-height: 1.5; box-sizing: border-box; margin-bottom: 20rpx; }
 .primary-btn { background: #3a6ff8; color: #fff; font-size: 30rpx; border-radius: 12rpx; height: 84rpx; line-height: 84rpx; margin-top: 20rpx; }
 .danger-btn { background: #f56c6c; color: #fff; font-size: 30rpx; border-radius: 12rpx; height: 84rpx; line-height: 84rpx; margin-top: 20rpx; }
 .result { background: #ecf5ff; color: #3a6ff8; font-size: 24rpx; padding: 20rpx; border-radius: 12rpx; margin-top: 20rpx; text-align: center; }

@@ -8,8 +8,8 @@
  */
 export const APP_META = {
   name: '密码保险箱',
-  versionName: '1.0.1',
-  versionCode: 101,
+  versionName: '1.0.2',
+  versionCode: 102,
   slogan: '本地优先 · 端到端加密',
   update: {
     provider: 'github',

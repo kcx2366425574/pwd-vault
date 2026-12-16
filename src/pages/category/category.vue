@@ -46,7 +46,8 @@ export default {
 <style scoped>
 .manage-page { min-height: 100vh; background: #f5f6fa; padding: 32rpx; }
 .add-row { display: flex; margin-bottom: 24rpx; }
-.input { flex: 1; background: #fff; border-radius: 12rpx; padding: 18rpx 24rpx; font-size: 28rpx; }
+/* App 端必须给 uni-input 显式高度，否则内部 input 被裁剪而无法聚焦 */
+.input { flex: 1; height: 80rpx; line-height: 80rpx; padding: 0 24rpx; background: #fff; border-radius: 12rpx; font-size: 28rpx; box-sizing: border-box; }
 .add-btn { background: #3a6ff8; color: #fff; font-size: 26rpx; padding: 0 32rpx; margin-left: 16rpx; border-radius: 12rpx; display: flex; align-items: center; }
 .list { background: #fff; border-radius: 24rpx; padding: 16rpx 32rpx; }
 .item { display: flex; align-items: center; padding: 24rpx 0; border-bottom: 1rpx solid #f0f0f0; }

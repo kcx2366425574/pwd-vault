@@ -1,29 +1,29 @@
 {
-    "name" : "密码保险箱",
-    "appid" : "__UNI__0CC0DE4",
-    "description" : "本地优先、端到端加密的个人密码管理器",
-    "versionName" : "1.0.1",
-    "versionCode" : "101",
-    "transformPx" : false,
-    "vueVersion" : "3",
-    "app-plus" : {
-        "usingComponents" : true,
-        "nvueCompiler" : "uni-compiler",
-        "compilerVersion" : 3,
-        "modules" : {},
-        "safeArea" : {
-            "background" : "#F5F6FA"
+    "name": "密码保险箱",
+    "appid": "__UNI__0CC0DE4",
+    "description": "本地优先、端到端加密的个人密码管理器",
+    "versionName": "1.0.2",
+    "versionCode": "102",
+    "transformPx": false,
+    "vueVersion": "3",
+    "app-plus": {
+        "usingComponents": true,
+        "nvueCompiler": "uni-compiler",
+        "compilerVersion": 3,
+        "modules": {},
+        "safeArea": {
+            "background": "#F5F6FA"
         },
-        "splashscreen" : {
-            "alwaysShowBeforeRender" : true,
-            "waiting" : true,
-            "autoclose" : true
+        "splashscreen": {
+            "alwaysShowBeforeRender": true,
+            "waiting": true,
+            "autoclose": true
         },
-        "distribute" : {
-            "android" : {
-                "minSdkVersion" : 26,
-                "targetSdkVersion" : 33,
-                "permissions" : [
+        "distribute": {
+            "android": {
+                "minSdkVersion": 26,
+                "targetSdkVersion": 33,
+                "permissions": [
                     "<uses-permission android:name=\"android.permission.INTERNET\"/>",
                     "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>",
                     "<uses-permission android:name=\"android.permission.USE_BIOMETRIC\"/>",
@@ -34,25 +34,25 @@
                     "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\"/>",
                     "<uses-permission android:name=\"android.permission.REQUEST_INSTALL_PACKAGES\"/>"
                 ],
-                "custompermissions" : "<?xml version=\"1.0\" encoding=\"utf-8\"?><permissions></permissions>"
+                "custompermissions": "<?xml version=\"1.0\" encoding=\"utf-8\"?><permissions></permissions>"
             },
-            "sdkConfigs" : {},
-            "keystore" : {
-                "path" : "",
-                "password" : "",
-                "alias" : "",
-                "aliasPassword" : ""
+            "sdkConfigs": {},
+            "keystore": {
+                "path": "",
+                "password": "",
+                "alias": "",
+                "aliasPassword": ""
             },
-            "ios" : {
-                "dSYMs" : false
+            "ios": {
+                "dSYMs": false
             }
         }
     },
-    "h5" : {
-        "devServer" : {
-            "port" : 8080,
-            "disableHostCheck" : true
+    "h5": {
+        "devServer": {
+            "port": 8080,
+            "disableHostCheck": true
         },
-        "title" : "密码保险箱（开发调试）"
+        "title": "密码保险箱（开发调试）"
     }
 }

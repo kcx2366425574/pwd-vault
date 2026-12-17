@@ -1,10 +1,10 @@
 {
-  "versionName": "1.0.2",
-  "versionCode": 102,
-  "notes": "修复App端所有输入框（网站名称/账号/网址/备注等）无法输入的问题",
-  "apkUrl": "https://github.com/kcx2366425574/pwd-vault/releases/download/v1.0.2/pwd-v1.0.2-102.apk",
-  "pageUrl": "https://github.com/kcx2366425574/pwd-vault/releases/tag/v1.0.2",
+  "versionName": "1.0.3",
+  "versionCode": 103,
+  "notes": "修复填写密码超时后保存提示密码库已锁定的问题；持续操作不再中途锁定",
+  "apkUrl": "https://github.com/kcx2366425574/pwd-vault/releases/download/v1.0.3/pwd-v1.0.3-103.apk",
+  "pageUrl": "https://github.com/kcx2366425574/pwd-vault/releases/tag/v1.0.3",
   "force": false,
-  "publishedAt": "2026-12-17T00:12:15.840Z",
+  "publishedAt": "2026-12-17T15:09:47.453Z",
   "size": 14751539
 }

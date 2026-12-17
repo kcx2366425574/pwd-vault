@@ -1,5 +1,5 @@
 <template>
-  <view class="vault-page">
+  <view class="vault-page" @touchstart="onUserActivity">
     <view class="topbar">
       <view class="topbar-title">我的密码</view>
       <view class="topbar-actions">

@@ -1,5 +1,5 @@
 <template>
-  <view class="setup-page">
+  <view class="setup-page" @touchstart="onUserActivity">
     <view class="header">
       <view class="title">设置主密码</view>
       <view class="subtitle">主密码用于加密本地数据，请务必牢记</view>

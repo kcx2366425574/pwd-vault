@@ -1,5 +1,5 @@
 <template>
-  <view class="remind-page">
+  <view class="remind-page" @touchstart="onUserActivity">
     <view class="card">
       <view class="card-title">即将到期 / 已到期</view>
       <view v-for="e in dueList" :key="e.id" class="item">

@@ -1,5 +1,5 @@
 <template>
-  <view class="sync-page">
+  <view class="sync-page" @touchstart="onUserActivity">
     <view class="card">
       <view class="status-row">
         <text class="status-dot" :class="status.status"></text>

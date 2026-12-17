@@ -1,5 +1,5 @@
 <template>
-  <view class="unlock-page">
+  <view class="unlock-page" @touchstart="onUserActivity">
     <view class="brand">
       <view class="brand-icon">🔐</view>
       <view class="brand-name">密码保险箱</view>

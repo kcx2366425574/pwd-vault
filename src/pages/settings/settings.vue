@@ -1,5 +1,5 @@
 <template>
-  <view class="settings-page">
+  <view class="settings-page" @touchstart="onUserActivity">
     <view class="group">
       <view class="group-title">安全</view>
       <view class="cell" @tap="changeMaster">

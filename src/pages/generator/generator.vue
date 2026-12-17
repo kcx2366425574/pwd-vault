@@ -1,5 +1,5 @@
 <template>
-  <view class="gen-page">
+  <view class="gen-page" @touchstart="onUserActivity">
     <view class="card">
       <view class="row">
         <text class="label">密码长度</text>

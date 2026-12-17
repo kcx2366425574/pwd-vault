@@ -8,7 +8,7 @@
     "dev:app": "uni -p app",
     "build:h5": "uni build",
     "build:app": "uni build -p app",
-    "test": "node tests/runtime.test.mjs && node tests/vmodel.test.mjs && node tests/update.test.mjs",
+    "test": "node tests/runtime.test.mjs && node tests/vmodel.test.mjs && node tests/update.test.mjs && node tests/lock.test.mjs",
     "test:e2e": "node tests/e2e-browser.mjs && node tests/e2e-reopen.mjs && node tests/e2e-full.mjs"
   },
   "dependencies": {

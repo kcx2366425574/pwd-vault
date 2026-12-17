@@ -1,5 +1,5 @@
 <template>
-  <view class="health-page">
+  <view class="health-page" @touchstart="onUserActivity">
     <view class="score-card">
       <view class="score">{{ report.score }}</view>
       <view class="score-label">安全评分</view>

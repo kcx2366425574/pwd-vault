@@ -10,10 +10,16 @@ import clipboard from './clipboard.js'
 import sessionGuard from './session-guard.js'
 import logger from './logger.js'
 
+/** 用户活动节流窗口：窗口内重复事件只刷新 idle 时间，不重复 clear/setTimeout */
+const ACTIVITY_THROTTLE_MS = 2000
+
 let timer = null
 let lifecycleBound = false
 let currentTimeoutMs = DEFAULT_LOCK_MS
 let lastActivityAt = Date.now()
+let lastResetAt = 0
+/** 后台期间为 true：系统事件/残留触摸不得重置计时器，保证切后台立即锁定 */
+let suspended = false
 
 /**
  * 校验并设置自动锁定时长。
@@ -61,6 +67,7 @@ const lockManager = {
     }
     if (!sessionGuard.isUnlocked()) return
     lastActivityAt = Date.now()
+    lastResetAt = lastActivityAt
     const self = this
     timer = setTimeout(function () {
       timer = null
@@ -73,6 +80,28 @@ const lockManager = {
   resetTimer: function resetTimer() {
     lastActivityAt = Date.now()
     this.startTimer(currentTimeoutMs)
+  },
+
+  /**
+   * 用户主动交互（触摸/点击/按键/输入）的统一入口。
+   *
+   * 安全约束：
+   * 1. 后台期间（suspended）一律忽略，避免系统事件阻止切后台立即锁定；
+   * 2. 未解锁时一律忽略，避免锁定态被活动"续命"；
+   * 3. 2 秒节流窗口内不重复 clear/setTimeout，连续输入不会频繁重排定时器，
+   *    但每次活动都会刷新 idle 时间，持续操作不会在填写表单中途被锁定。
+   *
+   * @returns {boolean} 是否实际重置了计时器
+   */
+  onUserActivity: function onUserActivity() {
+    if (suspended) return false
+    if (!sessionGuard.isUnlocked()) return false
+    const now = Date.now()
+    lastActivityAt = now
+    if (timer === null) return false
+    if (now - lastResetAt < ACTIVITY_THROTTLE_MS) return false
+    this.resetTimer()
+    return true
   },
 
   /** 停止计时器但不执行锁定（用于已锁定时清理） */
@@ -93,13 +122,15 @@ const lockManager = {
 
   /** 回前台：未解锁则保持锁定，已解锁则重置计时器 */
   onAppShow: function onAppShow() {
+    suspended = false
     if (sessionGuard.isUnlocked()) {
       this.resetTimer()
     }
   },
 
-  /** 切后台：立即锁定 */
+  /** 切后台：立即锁定（先置 suspended，阻断残留触摸事件重置计时器） */
   onAppHide: function onAppHide() {
+    suspended = true
     if (!sessionGuard.isUnlocked()) return
     this.lockNow('background')
   },
@@ -112,15 +143,37 @@ const lockManager = {
     if (lifecycleBound) return
     lifecycleBound = true
 
+    const self = this
+    // 捕获阶段统一处理，覆盖 H5 与 App webview 的触摸/点击/按键/输入
+    const onActivity = function () { self.onUserActivity() }
+    const activityEvents = ['touchstart', 'pointerdown', 'mousedown', 'keydown', 'input', 'click']
+
+    try {
+      if (typeof document !== 'undefined' && document && typeof document.addEventListener === 'function') {
+        activityEvents.forEach(function (name) {
+          document.addEventListener(name, onActivity, true)
+        })
+      }
+    } catch (e) {
+      logger.error(ERROR_CODES.UNKNOWN, 'LOCK')
+    }
+
     // #ifdef APP-PLUS
     try {
       if (typeof plus !== 'undefined' && plus.globalEvent && typeof plus.globalEvent.addEventListener === 'function') {
-        const self = this
         plus.globalEvent.addEventListener('pause', function () {
           self.onAppHide()
         })
         plus.globalEvent.addEventListener('resume', function () {
           self.onAppShow()
+        })
+        // 部分 App 原生控件不派发 DOM 事件，用 plus 全局事件兜底
+        activityEvents.forEach(function (name) {
+          try {
+            plus.globalEvent.addEventListener(name, onActivity)
+          } catch (err) {
+            // 平台不支持该事件名则跳过，不影响其它事件
+          }
         })
       }
     } catch (e) {

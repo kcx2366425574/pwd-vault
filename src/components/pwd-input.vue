@@ -30,6 +30,8 @@ export default {
   methods: {
     onInput: function (e) {
       const val = e.detail.value
+      // 输入密码也属于用户活动，续期自动锁定计时器（全局 mixin 注入，独立使用时可能不存在）
+      if (typeof this.onUserActivity === 'function') this.onUserActivity()
       this.$emit('update:modelValue', val)
       this.$emit('input', val)
     },

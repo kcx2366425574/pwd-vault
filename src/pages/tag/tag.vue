@@ -1,5 +1,5 @@
 <template>
-  <view class="manage-page">
+  <view class="manage-page" @touchstart="onUserActivity">
     <view class="add-row">
       <input class="input" v-model="newName" placeholder="新标签名称" />
       <view class="add-btn" @tap="add">添加</view>

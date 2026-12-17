@@ -1,11 +1,11 @@
 <template>
-  <view class="detail-page">
+  <view class="detail-page" @touchstart="onUserActivity">
     <view class="form">
       <view class="label">网站名称 <text class="required">*</text></view>
-      <input class="input" v-model="form.site" placeholder="例如 github.com" />
+      <input class="input" v-model="form.site" @input="onUserActivity" placeholder="例如 github.com" />
 
       <view class="label">账号</view>
-      <input class="input" v-model="form.account" placeholder="登录账号 / 邮箱" />
+      <input class="input" v-model="form.account" @input="onUserActivity" placeholder="登录账号 / 邮箱" />
 
       <view class="label">密码 <text class="required">*</text></view>
       <pwd-input v-model="form.password" placeholder="输入或生成强密码" />
@@ -13,7 +13,7 @@
       <view class="gen-link" @tap="goGenerator">✨ 使用密码生成器</view>
 
       <view class="label">网址</view>
-      <input class="input" v-model="form.url" placeholder="https://..." />
+      <input class="input" v-model="form.url" @input="onUserActivity" placeholder="https://..." />
 
       <view class="label">分类</view>
       <picker mode="selector" :range="categoryNames" @change="onCategory">
@@ -27,7 +27,7 @@
       </view>
 
       <view class="label">备注</view>
-      <textarea class="textarea" v-model="form.note" placeholder="可选备注" />
+      <textarea class="textarea" v-model="form.note" @input="onUserActivity" placeholder="可选备注" />
 
       <view class="label">密码更新提醒</view>
       <picker mode="date" @change="onRemindDate">

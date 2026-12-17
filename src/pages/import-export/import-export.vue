@@ -1,5 +1,5 @@
 <template>
-  <view class="io-page">
+  <view class="io-page" @touchstart="onUserActivity">
     <view class="card">
       <view class="card-title">导出加密备份</view>
       <view class="desc">将整个密码库导出为加密文件（.pwdvault），用于迁移与容灾。导出需输入主密码。</view>
